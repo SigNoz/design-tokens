@@ -16,39 +16,34 @@
 		"update-version": "changeset && changeset version",
 		"release": "pnpm build && changeset publish",
 		"prepare": "husky install",
-		"lint": "eslint . --config eslint.config.js",
-		"format": "prettier --write .",
-		"fmt": "prettier --check .",
+		"lint": "oxlint --deny-warnings",
+		"format": "oxfmt",
+		"fmt": "oxfmt --check",
 		"type-check": "tsc --noEmit",
 		"pre-commit": "lint-staged",
 		"generate-tokens": "tsx ./scripts/generate-types-from-json.ts && style-dictionary build && tsx ./scripts/generate-semantic-tokens.ts && tsx ./scripts/generate-typography-styles.ts"
 	},
 	"lint-staged": {
-		"*.{js,jsx,ts,tsx}": [
-			"eslint --fix",
-			"prettier --write"
+		"*.{js,jsx,ts,tsx,cjs}": [
+			"oxlint --fix --deny-warnings --no-error-on-unmatched-pattern",
+			"oxfmt --no-error-on-unmatched-pattern"
 		],
-		"*.{json,md,yml}": [
-			"prettier --write"
+		"*.{css,json,md,yml,yaml}": [
+			"oxfmt --no-error-on-unmatched-pattern"
 		]
 	},
 	"devDependencies": {
 		"@changesets/cli": "2.31.0",
 		"@commitlint/cli": "21.2.3",
 		"@commitlint/config-conventional": "21.2.3",
-		"@eslint/js": "10.0.1",
 		"@microsoft/api-extractor": "7.61.2",
 		"@types/node": "25.8.0",
-		"@typescript-eslint/eslint-plugin": "8.77.0",
-		"@typescript-eslint/parser": "8.77.0",
 		"cssnano": "10.2.0",
-		"eslint": "10.17.0",
-		"eslint-config-prettier": "10.1.8",
-		"eslint-plugin-prettier": "5.5.6",
 		"husky": "8.0.3",
 		"lint-staged": "17.6.0",
+		"oxfmt": "0.84.0",
+		"oxlint": "1.99.0",
 		"postcss": "8.5.35",
-		"prettier": "3.9.9",
 		"style-dictionary": "5.8.1",
 		"tsx": "4.23.15",
 		"typescript": "7.1.2",
