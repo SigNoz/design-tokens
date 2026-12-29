@@ -26,7 +26,8 @@ jobs:
    - name: Setup pnpm
      uses: pnpm/action-setup@v4
      with:
-      version: 9
+      # Same pnpm version as jsci.yaml. pnpm 9 rejects the pnpmfileChecksum in the lockfile.
+      version: 10.34.5
 
    - name: Setup Node.js
      uses: actions/setup-node@v4
