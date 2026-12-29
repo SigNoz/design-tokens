@@ -1,0 +1,5 @@
+change_type: improvement
+component: css
+note: The published CSS is smaller, and `signoz-tokens.css` goes from 86 KB to 54 KB.
+subtext: Declarations that the light and dark themes share are now grouped. Token names and values are unchanged.
+prs: ['#103']

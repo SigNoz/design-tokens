@@ -5,45 +5,122 @@ on:
   branches:
    - main
  workflow_dispatch:
+  inputs:
+   mode:
+    description: 'release-dry-run: build and pack the branch you run this on, publish nothing.'
+    type: choice
+    options:
+     - release-dry-run
+    default: release-dry-run
 
-concurrency:
- group: release-${{ github.ref }}
- cancel-in-progress: false
+permissions: {}
 
 jobs:
+ # Runs when the release PR (chore(release): vX.Y.Z) merges. Order: publish to npm, then the
+ # draft release, then the tag. A failed publish leaves no tag, so a rerun of the failed jobs is safe.
+ # npm trusted publishing names this file, so the publish step must stay in release.yml.
  release:
+  if: >-
+   (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'chore(release): v')) ||
+   (github.event_name == 'workflow_dispatch' && inputs.mode == 'release-dry-run')
+  # Job-level, so that a push which skips this job cannot cancel a pending release.
+  concurrency:
+   group: release
+   cancel-in-progress: false
+  runs-on: ubuntu-latest
+  timeout-minutes: 15
+  permissions:
+   contents: read
+   # npm trusted publishing and provenance read the run's OIDC token.
+   id-token: write
+  outputs:
+   version: ${{ steps.version.outputs.version }}
+  steps:
+   - name: self-checkout
+     uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+     with:
+      persist-credentials: false
+
+   # The release PR writes the version into package.json, and npm publishes what package.json says.
+   - name: version
+     id: version
+     env:
+      COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+      GH_TOKEN: ${{ github.token }}
+     run: |
+      version="$(jq -r .version package.json)"
+      if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+        # "chore(release): v2.9.0 (#120)" gives 2.9.0
+        titled="$(head -n1 <<<"$COMMIT_MESSAGE" | sed -E 's/^chore\(release\): v([^ ]+).*/\1/')"
+        if [[ "$titled" != "$version" ]]; then
+          echo "::error::The commit releases v$titled, but package.json has $version"
+          exit 1
+        fi
+      fi
+      # Through the API, since the checkout keeps no credentials. A plain assignment, so that a
+      # failed lookup stops the step.
+      tags="$(gh api "repos/${GITHUB_REPOSITORY}/git/matching-refs/tags/v${version}" --jq '.[].ref')"
+      if grep -qx "refs/tags/v${version}" <<<"$tags"; then
+        # A dry run publishes nothing, so on a branch that is already released it only warns.
+        if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+          echo "::error::Tag v${version} already exists"
+          exit 1
+        fi
+        echo "::warning::Tag v${version} already exists, so a release of this version would stop here"
+      fi
+      echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+   - name: install-pnpm
+     uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+     with:
+      # Same pnpm version as jsci.yaml.
+      version: 10.34.5
+
+   - name: node-install
+     uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+     with:
+      node-version: '24'
+      cache: pnpm
+
+   - name: install
+     run: pnpm install --frozen-lockfile
+
+   - name: build
+     run: pnpm run build
+
+   # Packs the package the way a publish would, and uploads nothing.
+   - name: publish-dry-run
+     if: github.event_name == 'workflow_dispatch'
+     run: pnpm -r publish --dry-run --no-git-checks
+
+   # With -r, pnpm skips a version that is already on npm, so a rerun after the publish goes on to the tag.
+   - name: publish
+     if: github.event_name == 'push'
+     env:
+      NPM_CONFIG_PROVENANCE: true
+     run: pnpm -r publish --no-git-checks
+
+ # Creates the draft GitHub release with the notes of this version.
+ draft:
+  needs: release
+  if: github.event_name == 'push'
+  permissions:
+   contents: write
+  uses: signoz/primus.workflows/.github/workflows/shiplog-release-draft.yaml@main
+  secrets: inherit
+  with:
+   PRIMUS_REF: main
+
+ # Publishes the draft. GitHub creates the tag vX.Y.Z at the release commit.
+ tag:
+  needs: [release, draft]
+  if: github.event_name == 'push'
   runs-on: ubuntu-latest
   permissions:
    contents: write
-   pull-requests: write
-   id-token: write
   steps:
-   - name: Checkout repository
-     uses: actions/checkout@v4
-     with:
-      fetch-depth: 0
-
-   - name: Setup pnpm
-     uses: pnpm/action-setup@v4
-     with:
-      # Same pnpm version as jsci.yaml. pnpm 9 rejects the pnpmfileChecksum in the lockfile.
-      version: 10.34.5
-
-   - name: Setup Node.js
-     uses: actions/setup-node@v4
-     with:
-      node-version: 24
-      cache: pnpm
-
-   - name: Install dependencies
-     run: pnpm install --frozen-lockfile
-
-   - name: Create release PR or publish package
-     uses: changesets/action@v1
-     with:
-      version: pnpm changeset version
-      publish: pnpm release
-      commit: 'chore: release versions'
-      title: 'chore: release versions'
+   - name: publish-release
      env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      VERSION: v${{ needs.release.outputs.version }}
+     run: gh release edit "$VERSION" --repo "$GITHUB_REPOSITORY" --draft=false --latest

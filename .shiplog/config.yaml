@@ -1,0 +1,5 @@
+# shiplog configuration. Each other .yaml file in this folder is one changelog entry.
+repo: SigNoz/design-tokens
+
+# The config has no 'components' list, so an entry can name any token group.
+# Use the scope of the PR title: button, tooltip, colors, fonts.

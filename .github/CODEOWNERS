@@ -1,7 +1,7 @@
 vite.config.ts @SigNoz/frontend 
 tsconfig.json @SigNoz/frontend 
 package.json @SigNoz/frontend 
-.changeset @SigNoz/frontend 
+.shiplog @SigNoz/frontend 
 .github @SigNoz/frontend 
 README.md @SigNoz/frontend 
 src @SigNoz/frontend 
