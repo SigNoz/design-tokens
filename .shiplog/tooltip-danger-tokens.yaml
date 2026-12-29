@@ -1,0 +1,6 @@
+change_type: feature
+component: tooltip
+note: New `tooltip-danger-background`, `tooltip-danger-border`, `tooltip-danger-divider` and `tooltip-danger-label` tokens for a tooltip that reports a denial or a failure, in both themes.
+subtext: |-
+ The fill and border match `callout-danger-background` and `callout-danger-border`, and the divider between stacked sections matches the border.
+ The text stays `tooltip-label`, so the tooltip keeps its contrast. `Style` and `StyleTailwind` get the matching keys.
