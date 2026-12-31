@@ -17,12 +17,7 @@
 
 .typography-label-large-400 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 18px;
 	font-weight: 400;
@@ -33,12 +28,7 @@
 
 .typography-label-large-500 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 18px;
 	font-weight: 500;
@@ -49,12 +39,7 @@
 
 .typography-label-large-600 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 18px;
 	font-weight: 600;
@@ -65,12 +50,7 @@
 
 .typography-label-medium-400 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 16px;
 	font-weight: 400;
@@ -81,12 +61,7 @@
 
 .typography-label-medium-500 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 16px;
 	font-weight: 500;
@@ -97,12 +72,7 @@
 
 .typography-label-medium-600 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 16px;
 	font-weight: 600;
@@ -113,12 +83,7 @@
 
 .typography-label-base-400 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 13px;
 	font-weight: 400;
@@ -129,12 +94,7 @@
 
 .typography-label-base-500 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 13px;
 	font-weight: 500;
@@ -145,12 +105,7 @@
 
 .typography-label-base-600 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 13px;
 	font-weight: 600;
@@ -161,12 +116,7 @@
 
 .typography-label-small-400 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 11px;
 	font-weight: 400;
@@ -177,12 +127,7 @@
 
 .typography-label-small-500 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 11px;
 	font-weight: 500;
@@ -193,12 +138,7 @@
 
 .typography-label-small-600 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 11px;
 	font-weight: 600;
@@ -209,12 +149,7 @@
 
 .typography-uppercase-base-400 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 13px;
 	font-weight: 400;
@@ -225,12 +160,7 @@
 
 .typography-uppercase-base-500 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 13px;
 	font-weight: 500;
@@ -241,12 +171,7 @@
 
 .typography-uppercase-base-600 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 13px;
 	font-weight: 600;
@@ -257,12 +182,7 @@
 
 .typography-uppercase-small-400 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 11px;
 	font-weight: 400;
@@ -273,12 +193,7 @@
 
 .typography-uppercase-small-500 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 11px;
 	font-weight: 500;
@@ -289,12 +204,7 @@
 
 .typography-uppercase-small-600 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 11px;
 	font-weight: 600;
@@ -371,12 +281,7 @@
 
 .typography-paragraph-medium-400 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 16px;
 	font-weight: 400;
@@ -387,12 +292,7 @@
 
 .typography-paragraph-medium-500 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 16px;
 	font-weight: 500;
@@ -403,12 +303,7 @@
 
 .typography-paragraph-medium-600 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 16px;
 	font-weight: 600;
@@ -419,12 +314,7 @@
 
 .typography-paragraph-base-400 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 13px;
 	font-weight: 400;
@@ -435,12 +325,7 @@
 
 .typography-paragraph-base-500 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 13px;
 	font-weight: 500;
@@ -451,12 +336,7 @@
 
 .typography-paragraph-base-600 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 13px;
 	font-weight: 600;
@@ -467,12 +347,7 @@
 
 .typography-paragraph-small-400 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 11px;
 	font-weight: 400;
@@ -483,12 +358,7 @@
 
 .typography-paragraph-small-500 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 11px;
 	font-weight: 500;
@@ -499,12 +369,7 @@
 
 .typography-paragraph-small-600 {
 	font-family:
-		'Inter',
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		'Helvetica Neue',
-		Arial,
+		'Inter', -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
 		sans-serif;
 	font-size: 11px;
 	font-weight: 600;

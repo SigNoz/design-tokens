@@ -15,7 +15,7 @@ const processCSSFile = (inputPath: string, outputPath: string) => {
 			fs.mkdirSync(outputDir, { recursive: true });
 		}
 
-		postcss([cssnano({ preset: 'default' })])
+		postcss([cssnano()])
 			.process(css, { from: inputPath, to: outputPath })
 			.then((result) => {
 				fs.writeFile(outputPath, result.css, () => true);
