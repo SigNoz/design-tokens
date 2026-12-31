@@ -1,5 +1,11 @@
 # @signoz/design-tokens
 
+## 2.8.1
+
+### Patch Changes
+
+- 8c2ad42: Minify the published CSS with cssnano 10. Declarations shared by the light and dark themes are now grouped, so `signoz-tokens.css` goes from 86 KB to 54 KB. Token names and values are unchanged.
+
 ## 2.8.0
 
 ### Minor Changes
@@ -46,7 +52,7 @@
   opt-in stylesheet, `dist/fonts/geist-mono.css`, next to `inter.css`.
 
   ```css
-  @import '@signozhq/design-tokens/dist/fonts/geist-mono.css';
+  @import "@signozhq/design-tokens/dist/fonts/geist-mono.css";
   ```
 
   SF Mono cannot be shipped (Apple's license does not allow redistribution), so the code styles
@@ -107,7 +113,7 @@
 - 69ab8b6: Add an opt-in stylesheet that loads Inter, `dist/fonts/inter.css`, with the font files next to it.
 
   ```css
-  @import '@signozhq/design-tokens/dist/fonts/inter.css';
+  @import "@signozhq/design-tokens/dist/fonts/inter.css";
   ```
 
   The text styles name `Inter` as their font family but the package did not ship the font, so each
