@@ -13,8 +13,6 @@
 		"build": "vite build",
 		"dev": "vite build --watch",
 		"clean": "rm -rf dist node_modules",
-		"update-version": "changeset && changeset version",
-		"release": "pnpm build && changeset publish",
 		"lint": "oxlint --deny-warnings",
 		"format": "oxfmt",
 		"fmt": "oxfmt --check",
@@ -22,7 +20,6 @@
 		"generate-tokens": "node ./scripts/generate-types-from-json.ts && style-dictionary build && node ./scripts/generate-semantic-tokens.ts && node ./scripts/generate-typography-styles.ts"
 	},
 	"devDependencies": {
-		"@changesets/cli": "2.31.0",
 		"@microsoft/api-extractor": "7.61.2",
 		"@types/node": "25.8.0",
 		"cssnano": "10.2.0",

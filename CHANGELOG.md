@@ -1,5 +1,7 @@
 # @signoz/design-tokens
 
+<!-- next version -->
+
 ## 2.8.0
 
 ### Minor Changes

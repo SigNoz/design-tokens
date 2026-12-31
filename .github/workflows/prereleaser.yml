@@ -1,0 +1,34 @@
+name: prereleaser
+
+on:
+ # Opens the release PR.
+ workflow_dispatch:
+  inputs:
+   version:
+    description: 'Version, such as v2.9.0. Leave it empty, and shiplog picks it from the pending entries.'
+    required: false
+    type: string
+ # Rebuilds the open release PR when an entry merges.
+ push:
+  branches: [main]
+  paths: ['.shiplog/**', 'CHANGELOG.md']
+
+permissions: {}
+
+jobs:
+ prereleaser:
+  # The merge of the release PR itself needs no rebuild.
+  if: "${{ github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore(release): ') }}"
+  permissions:
+   contents: write
+   pull-requests: write
+  uses: signoz/primus.workflows/.github/workflows/shiplog-prereleaser.yaml@main
+  secrets: inherit
+  with:
+   PRIMUS_REF: main
+   SHIPLOG_VERSION: ${{ inputs.version || '' }}
+   SHIPLOG_REFRESH: ${{ github.event_name == 'push' }}
+   # Writes the version into package.json. VERSION is v2.9.0, package.json takes 2.9.0.
+   SHIPLOG_PREPARE_COMMAND: >-
+    jq --tab --arg v "${VERSION#v}" '.version = $v' package.json > package.json.tmp
+    && mv package.json.tmp package.json
